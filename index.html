@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kris R - Inicio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Reset y estilos globales */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://images.unsplash.com/photo-1511671782779-c97d3d21afc8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+      background-size: cover;
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(0,0,0,0.7);
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    nav .logo {
+      color: #d4af37;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      color: #d4af37;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #fff;
+    }
+
+    /* Menú hamburguesa */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: #d4af37;
+      margin: 4px 0;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        text-align: center;
+      }
+      nav ul.active {
+        max-height: 300px;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    /* Sección principal */
+    section {
+      padding: 8rem 2rem 2rem;
+      text-align: center;
+    }
+
+    section h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #d4af37, #ff6b6b, #4ecdc4);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    section p {
+      max-width: 800px;
+      margin: 1rem auto;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .img-container {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 2rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #d4af37;
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0,0,0,0.8);
+      border-top: 1px solid rgba(212,175,55,0.3);
+      margin-top: 2rem;
+    }
+
+    footer p {
+      color: #d4af37;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Kris R</div>
+    <div class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </div>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="musica.html">Música</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contactenos.html">Contáctenos</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <div class="img-container">
+      <img src="static/img/krisar1.jpg" alt="Kris R">
+    </div>
+    <h1>Kris R</h1>
+    <p>
+      Kris R es el nuevo fenómeno del reggaetón y el trap colombiano. Con un estilo único y letras que conectan con la juventud, ha logrado posicionarse como uno de los artistas más escuchados del momento.
+    </p>
+    <p>
+      Con millones de reproducciones en plataformas digitales, Kris R sigue rompiendo récords y llevando su música a nuevos públicos. ¡Bienvenido al mundo de Kris R!
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 Kris R - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
